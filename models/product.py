@@ -43,3 +43,6 @@ class Product(BaseModel):
         server_default=false(),
         default=False
     )
+
+    def __str__(self):
+        return f"{self.name} {self.price:,} {self.stock}"
