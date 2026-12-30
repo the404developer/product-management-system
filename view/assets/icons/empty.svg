@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" fill="none">
+  <defs>
+    <linearGradient id="main" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9B7BFF"/>
+      <stop offset="1" stop-color="#5B34D6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7C5CFF" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="130" cy="100" r="92" fill="url(#glow)"/>
+  <circle cx="130" cy="100" r="70" stroke="#3A427A" stroke-width="2" stroke-dasharray="6 9"/>
+  <g stroke="url(#main)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M84 106l46-24 46 24-46 24z"/>
+    <path d="M84 106v32l46 24 46-24v-32"/>
+    <path d="M130 130v32"/>
+    <path d="M84 106l-16-22 44-18 16 20"/>
+    <path d="M176 106l16-22-44-18-16 20"/>
+  </g>
+  <circle cx="170" cy="146" r="20" fill="#141935" stroke="#9B7BFF" stroke-width="5"/>
+  <path d="M185 161l16 16" stroke="#9B7BFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M58 62l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#F5C84B"/>
+  <circle cx="206" cy="58" r="4" fill="#4BE0B4"/>
+  <circle cx="50" cy="140" r="3" fill="#FF8FA8"/>
+</svg>

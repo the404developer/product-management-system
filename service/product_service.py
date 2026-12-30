@@ -1,5 +1,5 @@
 from repository.product_repository import ProductRepository
-
+from decimal import Decimal
 
 class ProductService:
     def __init__(self, session):
@@ -15,7 +15,7 @@ class ProductService:
         return product
 
     def read_products(self):
-        products = self.product_repository.read_all_products()
+        products = self.product_repository.read_products()
         return products
 
     def update_product(self, product_id: int, name: str, image: str, price: Decimal, stock: int):
