@@ -1,0 +1,5 @@
+fastapi==0.170.8
+SQLAlchemy==2.1.10
+PyMySQL==1.2.4
+python-dotenv==1.2.5
+uvicorn==0.58.0
