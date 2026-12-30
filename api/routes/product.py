@@ -89,20 +89,35 @@ def update_product(
     product_data: ProductCreate,
     db: Session = Depends(get_db)
 ):
-    service = ProductService(db)
+    try:
+        service = ProductService(db)
 
-    product = service.update_product(
-        product_id,
-        product_data.name,
-        product_data.image,
-        product_data.price,
-        product_data.stock
-    )
+        product = service.update_product(
+            product_id,
+            product_data.name,
+            product_data.image,
+            product_data.price,
+            product_data.stock
+        )
+
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=409,
+            detail="محصولی با این نام قبلاً ثبت شده است."
+        )
+
+    except Exception:
+        db.rollback()
+        raise HTTPException(
+            status_code=500,
+            detail="خطای داخلی سرور هنگام ویرایش محصول."
+        )
 
     if product is None:
         raise HTTPException(
             status_code=404,
-            detail="Product not found"
+            detail="محصول یافت نشد."
         )
 
     return {
@@ -119,14 +134,22 @@ def delete_product(
     product_id: int,
     db: Session = Depends(get_db)
 ):
-    service = ProductService(db)
+    try:
+        service = ProductService(db)
 
-    product = service.delete_product(product_id)
+        product = service.delete_product(product_id)
+
+    except Exception:
+        db.rollback()
+        raise HTTPException(
+            status_code=500,
+            detail="خطای داخلی سرور هنگام حذف محصول."
+        )
 
     if product is None:
         raise HTTPException(
             status_code=404,
-            detail="Product not found"
+            detail="محصول یافت نشد."
         )
 
-    return {"message": "Product deleted successfully"}
+    return {"message": "محصول با موفقیت حذف شد."}

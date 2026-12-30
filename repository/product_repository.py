@@ -32,7 +32,7 @@ class ProductRepository:
 
     def update_product(self, product_id: int, name: str, image: str, price: Decimal, stock: int):
         product = self.session.get(Product, product_id)
-        if product is None:
+        if product is None or product.is_deleted:
             return None
 
         product.name = name
@@ -48,10 +48,12 @@ class ProductRepository:
     def delete_product(self, product_id: int):
         product = self.session.get(Product, product_id)
 
-        if product is None:
+        if product is None or product.is_deleted:
             return None
 
         product.is_deleted = True
+        suffix = f"__deleted_{product.id}"
+        product.name = product.name[:700 - len(suffix)] + suffix
 
         self.session.commit()
         self.session.refresh(product)
