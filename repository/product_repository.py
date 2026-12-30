@@ -20,7 +20,7 @@ class ProductRepository:
         self.session.refresh(product)
         return product
 
-    def read_all_products(self):
+    def read_products(self):
         statement = (
             select(Product)
             .where(Product.is_deleted.is_(False))
